@@ -1,0 +1,29 @@
+name: Deterministic Verification Gate
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Verify (PYTHONPATH=. python3 boundary_falsification/polydispersity_assay.py --self-test --out trace.jsonl.tmp --sarif gate.sarif.tmp)
+        run: PYTHONPATH=. python3 boundary_falsification/polydispersity_assay.py --self-test --out trace.jsonl.tmp --sarif gate.sarif.tmp
+      - name: Verify (PYTHONPATH=. python3 boundary_falsification/polydispersity_assay.py --verify-trace trace.jsonl.tmp)
+        run: PYTHONPATH=. python3 boundary_falsification/polydispersity_assay.py --verify-trace trace.jsonl.tmp
+      - name: Verify (PYTHONPATH=. python3 -m unittest discover -s tests -v)
+        run: PYTHONPATH=. python3 -m unittest discover -s tests -v

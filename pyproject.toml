@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boundary-falsification-harness"
+version = "2.2.0"
+description = "Adversarial LLM context-compaction falsification benchmark, HMAC-ratcheted RFC-6962 Merkle tombstone sidecar, FencedToolGateway, and OASIS SARIF 2.1.0 CI gates"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [
+  { name = "Jacob Dishongh" }
+]
+dependencies = []
+
+[project.scripts]
+tg-falsify = "boundary_falsification.polydispersity_assay:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["*"]
