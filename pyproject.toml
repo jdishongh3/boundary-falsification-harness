@@ -19,4 +19,7 @@ tg-falsify = "boundary_falsification.polydispersity_assay:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["*"]
+include = ["boundary_falsification*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
